@@ -1,0 +1,140 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:input="clr-namespace:Syncfusion.Maui.Toolkit.TextInputLayout;assembly=Syncfusion.Maui.Toolkit"
+             xmlns:shimmer="clr-namespace:Syncfusion.Maui.Toolkit.Shimmer;assembly=Syncfusion.Maui.Toolkit"
+             Shell.NavBarIsVisible="False"
+             x:Class="WeatherForecast_MAUI.MainPage">
+
+    <ScrollView>
+                            
+        <VerticalStackLayout Padding="30,0" Spacing="25">
+
+            <input:SfTextInputLayout ContainerType="Outlined" HelperText="Digite a cidade">
+                <Grid RowDefinitions="auto,*">
+
+                    <Editor
+                        x:Name="TXTLocal"
+                        AutoSize="TextChanges"
+                        TextChanged="TXTLocal_TextChanged"
+                        Grid.Row="0"
+                        />
+
+                    <Picker x:Name="PKLocais"
+                            IsVisible="False"
+                            SelectedIndexChanged="PKLocais_SelectedIndexChanged"
+                            Grid.Row="1"/>
+
+                </Grid>
+                
+            </input:SfTextInputLayout>
+
+            <shimmer:SfShimmer
+                x:Name="SHAguarde"
+                VerticalOptions="Fill"
+                Fill="LightPink"
+                WaveColor="Aqua">
+
+                <shimmer:SfShimmer.CustomView>
+                    <Grid RowDefinitions="auto, auto, auto, auto, auto"
+                          RowSpacing="10" ColumnDefinitions="auto, auto, auto">
+
+                        <BoxView Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" HeightRequest="20" WidthRequest="400"/>
+                        <BoxView Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" HeightRequest="20" WidthRequest="400"/>
+                        <BoxView Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" HeightRequest="20" WidthRequest="400"/>
+                        
+                        <BoxView Grid.Row="3" Grid.Column="0" HeightRequest="100" WidthRequest="100"/>
+                        <BoxView Grid.Row="3" Grid.Column="1" HeightRequest="100" WidthRequest="100"/>
+                        <BoxView Grid.Row="3" Grid.Column="2" HeightRequest="100" WidthRequest="100"/>
+                        
+                        <BoxView Grid.Row="4" Grid.Column="0" HeightRequest="100" WidthRequest="100"/>
+                        <BoxView Grid.Row="4" Grid.Column="1" HeightRequest="100" WidthRequest="100"/>
+                        <BoxView Grid.Row="4" Grid.Column="2" HeightRequest="100" WidthRequest="100"/>
+                        
+                    </Grid>
+                </shimmer:SfShimmer.CustomView>
+                <VerticalStackLayout>
+                <Label Text="Localização atual" FontSize="Title" FontAttributes="Bold"/>
+                <Label x:Name="LBLLocalizacao" Text="Localizando..." TextColor="Gray"/>
+
+            <HorizontalStackLayout>
+                <Label x:Name="LBLClima" FontSize="16" TextColor="Black" Margin="0,10,0,0"/>
+                <Image x:Name="IMGClima" HeightRequest="100" WidthRequest="100" Margin="0,10,0,0"
+                       HorizontalOptions="Center" VerticalOptions="Center"/>
+            </HorizontalStackLayout>
+
+            <!-- previsao 24 horas-->
+
+            <CollectionView x:Name="CVHistorico"
+                ItemsLayout="HorizontalList"
+                HeightRequest="130">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="10"
+                        Margin="5,0,0,0"
+                        BackgroundColor="{StaticResource Secondary}">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="15" Stroke="Black"/>
+                            </Border.StrokeShape>
+                            <Border.Shadow>
+                                <Shadow Brush="LightGray" Opacity="0.5" Offset="5,5" Radius="10"/>
+                            </Border.Shadow>
+                            
+                            <VerticalStackLayout HorizontalOptions="Center">
+                                <Label Text="{Binding Hora}" FontAttributes="Bold" HorizontalOptions="Center"/>
+                                <Image Source="{Binding IconeUrl}" HeightRequest="50" WidthRequest="50" />
+                                
+                                <Label Text="{Binding Temperatura, StringFormat='{0:F1}°C'}" 
+                                    FontSize="14" TextColor="Black" HorizontalOptions="Center"/>
+
+                                <Label Text="{Binding Descricao}"
+                                       FontSize="12"
+                                       TextColor="Black"
+                                       HorizontalOptions="Center"/> 
+
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+            
+            <!-- previsao 5 dias-->
+            <CollectionView x:Name="CVPrevisao"
+                            ItemsLayout="HorizontalList"
+                            HeightRequest="130">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="10"
+                                Margin="5,0,0,0"
+                                BackgroundColor="{StaticResource Secondary}">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="15" Stroke="Black"/>
+                            </Border.StrokeShape>
+                            <Border.Shadow>
+                                <Shadow Brush="LightGray" Opacity="0.5" Offset="5,5" Radius="10"/>
+                            </Border.Shadow>
+                            <VerticalStackLayout HorizontalOptions="Center">
+                                <Label Text="{Binding Data}" FontAttributes="Bold" HorizontalOptions="Center"/>
+                                <Image Source="{Binding IconeUrl}" HeightRequest="50" WidthRequest="50" />
+                                <Label Text="{Binding Temperatura, StringFormat='{0:F1}°C'}" 
+                                       FontSize="14" TextColor="Black" HorizontalOptions="Center"/>
+                                <Label Text="{Binding Descricao}"
+                                       FontSize="12"
+                                       TextColor="Black"
+                                       HorizontalOptions="Center"/>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                
+            </CollectionView>
+            
+            <Button x:Name="BTNLocalizar" Text="Detectar Localização" Clicked="BTNLocalizar_Clicked"/>
+
+                </VerticalStackLayout>  
+            </shimmer:SfShimmer>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
